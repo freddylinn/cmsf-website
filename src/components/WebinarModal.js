@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { COPY, REGISTER_URL, isWebinarLive } from "./WebinarBanner";
+import { COPY, RECORDING_URL, isWebinarLive } from "./WebinarBanner";
 
 // One-time pop-up for the 3 December 2026 CMSF–SPCh training.
 //
@@ -15,7 +15,7 @@ import { COPY, REGISTER_URL, isWebinarLive } from "./WebinarBanner";
 // site data blocked, and a pop-up must never be the reason a page fails to
 // render. If storage is unavailable the pop-up simply shows each visit.
 
-const SEEN_KEY = "cmsfWebinarSPCh-2026-12-03";
+const SEEN_KEY = "cmsfWebinarRecording-2026-12";
 
 function readSeen() {
   try {
@@ -39,7 +39,8 @@ function WebinarModal({ lang = "es" }) {
   const t = COPY[lang] || COPY.es;
 
   useEffect(() => {
-    if (isWebinarLive() && !readSeen()) setOpen(true);
+    if (isWebinarLive(lang) && !readSeen()) setOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const dismiss = () => {
@@ -97,11 +98,9 @@ function WebinarModal({ lang = "es" }) {
 
         <p className="text-base text-slate-700 leading-relaxed mb-4">{t.body}</p>
 
-        <p className="text-sm font-bold text-sky-900 mb-5">{t.when}</p>
-
         <div className="flex flex-col sm:flex-row gap-3">
           <a
-            href={REGISTER_URL}
+            href={RECORDING_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismiss}
