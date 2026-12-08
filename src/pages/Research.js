@@ -89,6 +89,50 @@ const Research = () => {
         </div>
       </div>
 
+      {/* 2b. RESEARCH PORTAL — approved members only.
+          Placed directly after the application card so the order on the page
+          matches the order a clinician actually goes through: apply, wait for
+          the approval email, then sign in. The portal itself is gated, but the
+          sequence is spelled out here so nobody arrives at a sign-in screen
+          without knowing why they cannot get in. */}
+      <div className="mb-20 bg-white border-2 border-emerald-100 rounded-3xl p-8 md:p-10">
+        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-emerald-700 mb-4">
+          Research Portal
+        </h3>
+        <p className="text-base text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+          Approved network members use the CMSF research portal to take part in
+          active studies. Sign-in is limited to approved members, so please
+          apply to the network first — the portal cannot let you in before
+          your membership has been approved.
+        </p>
+
+        <ol className="space-y-4 mb-8 max-w-3xl">
+          {[
+            "Apply to join the network using the eligibility screener above.",
+            "We review your application. You will be emailed once your network membership is approved and your portal access has been pre-approved.",
+            "Sign in to the research portal using the link below.",
+          ].map((step, i) => (
+            <li key={i} className="flex gap-4 items-start">
+              <span className="shrink-0 w-7 h-7 rounded-full bg-emerald-500/10 text-emerald-700 text-xs font-black flex items-center justify-center">
+                {i + 1}
+              </span>
+              <p className="text-sm text-slate-600 font-medium leading-relaxed pt-1">
+                {step}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <a
+          href="https://cmsf-portal.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block w-full md:w-max px-10 py-5 bg-emerald-600 text-white font-black uppercase text-sm rounded-2xl shadow-lg transition-all hover:bg-emerald-700 text-center"
+        >
+          Open the research portal
+        </a>
+      </div>
+
       {/* 3. MEMBER BENEFITS GRID */}
       <div className="mb-24">
         <h3 className="text-xs font-black uppercase tracking-[0.3em] text-slate-600 mb-10">Member Benefits</h3>
