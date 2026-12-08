@@ -401,6 +401,7 @@ function Tool({ lang = "en" }) {
 
   const patternGroups = mobileGroups.map(({ groupName, items }) => ({
     groupName,
+    accent: accentFor(groupName),
     checkedCount: items.filter(({ key }) => checkedItems[key]).length,
     items: items.map(({ key, charName, values }) => ({
       key,

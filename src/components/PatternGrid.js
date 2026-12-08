@@ -4,9 +4,14 @@ import React from "react";
 //
 // Names sit in a fixed left column and the seven subtype cells run to the
 // right, so the columns are continuous from the top of the grid to the bottom
-// and the eye can travel down one to read a pattern. Subsystem headers occupy
-// the name column only — exactly as they do in the desktop table — so grouping
-// never interrupts a column the way a full-width band would.
+// and the eye can travel down one to read a pattern.
+//
+// Grouping is carried entirely inside the name column — exactly as in the
+// desktop table — by a coloured spine down each group and a small label on its
+// first row. There is no full-width header band: one would put a filled strip
+// and two horizontal rules across all seven columns, which is the thing that
+// breaks the vertical run the grid exists to show. The accent colour is passed
+// in from Tool.js so a subsystem is the same colour here and on the desktop.
 //
 // Column widths are shared by the header, the group rows and the feature rows
 // through one CSS variable, which keeps everything aligned without a table.
@@ -65,39 +70,39 @@ function PatternGrid({ groups, headerKeys, abbrev = {}, counts, t }) {
 
       {visibleGroups.map((group) => (
         <div key={group.groupName}>
-          {/* Subsystem label. The seven cells are empty but present, so the
-              column rules carry straight through the grouping. */}
-          <div style={GRID} className="bg-slate-100 border-y border-slate-300">
-            <div className="px-3 py-2 flex items-center gap-2 min-w-0">
-              <span className="text-[11px] font-black text-slate-700 leading-tight truncate">
-                {group.groupName}
-              </span>
-              {group.items.length > 0 && (
-                <span className="shrink-0 px-1.5 rounded-full bg-sky-700 text-white text-[9px] font-black">
-                  {group.items.length}
-                </span>
-              )}
-            </div>
-            {headerKeys.map((k) => (
-              <div key={k} className="border-l border-slate-300" />
-            ))}
-          </div>
-
-          {group.items.map((item) => (
+          {group.items.map((item, idx) => (
             <div
               key={item.key}
               style={GRID}
               className="border-b border-slate-200 last:border-b-0 bg-white"
             >
-              <div className="px-3 py-2.5 min-w-0 flex items-center gap-1.5">
-                <span className="text-[10px] font-bold text-slate-900 leading-tight">
-                  {item.name}
-                </span>
-                {item.side && (
-                  <span className="shrink-0 px-1 rounded bg-sky-700 text-white text-[9px] font-black">
-                    {item.side}
-                  </span>
+              <div
+                className="px-3 py-2.5 min-w-0"
+                style={{ borderLeft: `4px solid ${group.accent || "#334155"}` }}
+              >
+                {idx === 0 && (
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <span
+                      className="text-[9px] font-black uppercase tracking-[0.1em] leading-tight"
+                      style={{ color: group.accent || "#334155" }}
+                    >
+                      {group.groupName}
+                    </span>
+                    <span className="shrink-0 px-1.5 rounded-full bg-slate-100 text-slate-700 text-[9px] font-black">
+                      {group.items.length}
+                    </span>
+                  </div>
                 )}
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="text-[10px] font-bold text-slate-900 leading-tight">
+                    {item.name}
+                  </span>
+                  {item.side && (
+                    <span className="shrink-0 px-1 rounded bg-sky-700 text-white text-[9px] font-black">
+                      {item.side}
+                    </span>
+                  )}
+                </div>
               </div>
               {item.values.map((v, i) => (
                 <div
