@@ -1,15 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ORIGINS_ENABLED } from "../config/features";
-import UpdatesModal from "../components/UpdatesModal";
+import NetworkModal from "../components/NetworkModal";
 import InstallInstructions from "../components/InstallInstructions";
-import WebinarBanner from "../components/WebinarBanner";
 
 function Intro() {
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900 relative">
 
-      <UpdatesModal />
+      <NetworkModal lang="en" />
 
       {/* Hero Section */}
       <div className="max-w-5xl mx-auto px-6 py-16 md:py-24 text-left">
@@ -78,8 +77,6 @@ function Intro() {
             </Link>
           </div>
         </div>
-
-        <WebinarBanner lang="en" />
 
         {/* ATTRIBUTION — Mayo Clinic lineage */}
         <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-300 mb-8 shadow-sm">
