@@ -57,11 +57,14 @@ const Research = () => {
           <div>
             <h2 className="text-2xl font-black uppercase tracking-tight mb-4 text-emerald-400">Join the Network</h2>
             <p className="text-slate-300 mb-8 font-medium leading-relaxed">
-              Complete our quick eligibility screener to join the registry. Network members are the first to be contacted for paid research, training opportunities, and tool updates.
+              One application covers everything. Approved members join the
+              registry, are the first to be contacted for training and tool
+              updates, and are pre-approved for the paid case-rating studies in
+              the research portal. No account is needed to apply.
             </p>
           </div>
           <a
-            href="https://cuboulder.qualtrics.com/jfe/form/SV_6lDkuxZ8fcPNg1M"
+            href="https://cmsf-portal.vercel.app/apply"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full md:w-max px-10 py-5 bg-white text-slate-900 font-black uppercase text-sm rounded-2xl shadow-lg transition-all hover:bg-emerald-50 hover:scale-105 text-center"
@@ -83,34 +86,61 @@ const Research = () => {
               <svg className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
               </svg>
+              <p className="text-sm font-bold text-emerald-900">SLP graduate students</p>
+            </li>
+            <li className="flex gap-3 items-start">
+              <svg className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+              </svg>
               <p className="text-sm font-bold text-emerald-900">Global Participation: Open to clinicians worldwide</p>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* 2b. RESEARCH PORTAL — approved members only.
-          Placed directly after the application card so the order on the page
-          matches the order a clinician actually goes through: apply, wait for
-          the approval email, then sign in. The portal itself is gated, but the
-          sequence is spelled out here so nobody arrives at a sign-in screen
-          without knowing why they cannot get in. */}
+      {/* 2b. RESEARCH PORTAL / PAID CASE RATING.
+          Sits directly after the application card because the page should read
+          in the order a clinician actually moves through: apply, get the
+          approval email, create the account, rate cases. Approving an
+          application pre-approves the email, so there is only ONE form here
+          — do not reintroduce a second application on the portal side
+          without changing this copy. */}
       <div className="mb-20 bg-white border-2 border-emerald-100 rounded-3xl p-8 md:p-10">
         <h3 className="text-xs font-black uppercase tracking-[0.2em] text-emerald-700 mb-4">
-          Research Portal
+          Research Portal · Paid Case Rating
         </h3>
         <p className="text-base text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
-          Approved network members use the CMSF research portal to take part in
-          active studies. Sign-in is limited to approved members, so please
-          apply to the network first — the portal cannot let you in before
-          your membership has been approved.
+          Approved members rate recorded motor speech cases in the CMSF research
+          portal and are paid <strong className="text-slate-900 font-black">$10 per case</strong>.
+          Eight cases are available now — two adult cases first, then six
+          pediatric cases — with more to follow.
         </p>
 
-        <ol className="space-y-4 mb-8 max-w-3xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 mb-10 max-w-3xl">
           {[
-            "Apply to join the network using the eligibility screener above.",
-            "We review your application. You will be emailed once your network membership is approved and your portal access has been pre-approved.",
-            "Sign in to the research portal using the link below.",
+            "Open to licensed SLPs, clinical fellows, and SLP graduate students.",
+            "Payment by gift card through Tangocard, sent weekly.",
+            "Cases can be stopped and resumed across sittings, even mid-case.",
+            "Expert notes and composite rater percentages are shared once enough raters finish.",
+          ].map((fact, i) => (
+            <div key={i} className="flex gap-3 items-start">
+              <svg className="w-4 h-4 text-emerald-600 mt-1 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+              </svg>
+              <p className="text-sm text-slate-600 font-medium leading-relaxed">{fact}</p>
+            </div>
+          ))}
+        </div>
+
+        <h4 className="text-xs font-black uppercase tracking-[0.2em] text-slate-600 mb-6">
+          How Access Works
+        </h4>
+        <ol className="space-y-4 mb-10 max-w-3xl">
+          {[
+            "Apply using the application above. It is open to anyone \u2014 no account needed.",
+            "We review your application. Please watch your spam or quarantine folder for our reply.",
+            "If you are approved, you will be emailed a link to create your account. Your email address is pre-approved at the same time.",
+            "Create your account with the same email address you applied with and confirm it. The cases open immediately \u2014 there is no second application.",
           ].map((step, i) => (
             <li key={i} className="flex gap-4 items-start">
               <span className="shrink-0 w-7 h-7 rounded-full bg-emerald-500/10 text-emerald-700 text-xs font-black flex items-center justify-center">
@@ -123,14 +153,22 @@ const Research = () => {
           ))}
         </ol>
 
-        <a
-          href="https://cmsf-portal.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block w-full md:w-max px-10 py-5 bg-emerald-600 text-white font-black uppercase text-sm rounded-2xl shadow-lg transition-all hover:bg-emerald-700 text-center"
-        >
-          Open the research portal
-        </a>
+        <div className="flex flex-col md:flex-row gap-4 md:items-center">
+          <a
+            href="https://cmsf-portal.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block w-full md:w-max px-10 py-5 bg-emerald-600 text-white font-black uppercase text-sm rounded-2xl shadow-lg transition-all hover:bg-emerald-700 text-center"
+          >
+            Sign in to the portal
+          </a>
+          <p className="text-xs text-slate-500 font-bold leading-relaxed">
+            Already approved? Sign in above. Questions:{" "}
+            <a href="mailto:help@cmsf.info" className="text-emerald-700 hover:underline">help@cmsf.info</a>
+            {" "}or{" "}
+            <a href="mailto:allison.hilger@colorado.edu" className="text-emerald-700 hover:underline">allison.hilger@colorado.edu</a>
+          </p>
+        </div>
       </div>
 
       {/* 3. MEMBER BENEFITS GRID */}

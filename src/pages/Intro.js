@@ -56,13 +56,27 @@ function Intro() {
             </Link>
           </div>
 
-          {/* CLINICIAN NETWORK BUTTON - FULL WIDTH ANCHOR */}
-          <Link 
-            to="/research" 
-            className="w-full block px-6 py-4 bg-white border-2 border-emerald-700 text-emerald-800 font-black uppercase tracking-widest rounded-2xl hover:bg-emerald-50 hover:border-emerald-800 transition-all text-center text-xs shadow-sm"
-          >
-            Join the CMSF Clinician Network: Research & Training Opportunities
-          </Link>
+          {/* CLINICIAN NETWORK — note + full-width anchor.
+              The $10 figure and the verification requirement are stated here
+              because clinicians arrive from ASHA groups and social posts and
+              should know the terms before they click through to /research. */}
+          <div className="w-full bg-emerald-50 border-2 border-emerald-700 rounded-2xl p-5 md:p-6 shadow-sm">
+            <p className="text-[10px] font-black uppercase tracking-widest text-emerald-800 mb-3">
+              Now recruiting raters
+            </p>
+            <p className="text-base text-emerald-900 leading-relaxed font-medium mb-5">
+              Join the CMSF Clinician Network for research and training
+              opportunities. Paid case studies are now available —{" "}
+              <strong className="font-black">$10 per case</strong>. Account
+              verification is required before access is granted.
+            </p>
+            <Link
+              to="/research"
+              className="inline-block w-full sm:w-max px-6 py-4 bg-white border-2 border-emerald-700 text-emerald-800 font-black uppercase tracking-widest rounded-2xl hover:bg-white/60 hover:border-emerald-900 transition-all text-center text-xs shadow-sm"
+            >
+              Join the CMSF Clinician Network
+            </Link>
+          </div>
         </div>
 
         <WebinarBanner lang="en" />
